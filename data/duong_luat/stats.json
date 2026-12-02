@@ -1,0 +1,36 @@
+{
+  "raw_rows": 198598,
+  "duplicates_removed": 198,
+  "kept": 24598,
+  "by_genre": {
+    "that_ngon_bat_cu": 18079,
+    "that_ngon_tu_tuyet": 6519
+  },
+  "filter_buckets": {
+    "specific": 2389,
+    "other": 152012,
+    "genre": 44197
+  },
+  "splits": {
+    "train": {
+      "that_ngon_bat_cu": 14463,
+      "that_ngon_tu_tuyet": 5215
+    },
+    "val": {
+      "that_ngon_bat_cu": 1807,
+      "that_ngon_tu_tuyet": 651
+    },
+    "test": {
+      "that_ngon_bat_cu": 1809,
+      "that_ngon_tu_tuyet": 653
+    }
+  },
+  "paths": {
+    "that_ngon_bat_cu_train": "/home/nhung_202414652/Desktop/NLPPoem/data/duong_luat/that_ngon_bat_cu_train.jsonl",
+    "that_ngon_bat_cu_val": "/home/nhung_202414652/Desktop/NLPPoem/data/duong_luat/that_ngon_bat_cu_val.jsonl",
+    "that_ngon_bat_cu_test": "/home/nhung_202414652/Desktop/NLPPoem/data/duong_luat/that_ngon_bat_cu_test.jsonl",
+    "that_ngon_tu_tuyet_train": "/home/nhung_202414652/Desktop/NLPPoem/data/duong_luat/that_ngon_tu_tuyet_train.jsonl",
+    "that_ngon_tu_tuyet_val": "/home/nhung_202414652/Desktop/NLPPoem/data/duong_luat/that_ngon_tu_tuyet_val.jsonl",
+    "that_ngon_tu_tuyet_test": "/home/nhung_202414652/Desktop/NLPPoem/data/duong_luat/that_ngon_tu_tuyet_test.jsonl"
+  }
+}

@@ -1,0 +1,8 @@
+data/raw/
+outputs/
+__pycache__/
+*.pyc
+.venv/
+*.bin
+*.safetensors
+lora_adapter_*/

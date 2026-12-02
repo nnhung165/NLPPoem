@@ -1,0 +1,1238 @@
+{
+  "poem_level": {
+    "tp": 50,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 50,
+    "n_clean": 50,
+    "n_perturb": 50
+  },
+  "error_level": {
+    "tp": 50,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_poem": [
+    {
+      "id": "bc-005219",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-000637",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-001690",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-002615",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-008740",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-004942",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-002596",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-007597",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-004830",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-001123",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-006510",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-001859",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-011304",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-016791",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-002306",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-012088",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-005679",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-003394",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-016879",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-015254",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-001066",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-015609",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-007060",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-015027",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-017858",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-000042",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-000281",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-016881",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-003705",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-011331",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-012627",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-001972",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-001467",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-003100",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-004594",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-016271",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-007960",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-002887",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-007425",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-006837",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "tt-002627",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-003671",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-007909",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-006613",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-012321",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-000134",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-006165",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-004944",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-017799",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-016956",
+      "label": "valid",
+      "predicted": "valid",
+      "score": 1.0,
+      "errors": []
+    },
+    {
+      "id": "bc-005219-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9722222222222222,
+      "errors": [
+        {
+          "line": 5,
+          "syllable": 5,
+          "type": "tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "tt-000637-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9444444444444444,
+      "errors": [
+        {
+          "line": 2,
+          "syllable": 3,
+          "type": "niem",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai niêm với câu liền kề: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "tt-001690-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "truyền",
+          "actual": "gam",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong truyền, nhận gam"
+        }
+      ]
+    },
+    {
+      "id": "bc-002615-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "đời",
+          "actual": "dạo",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong đời, nhận dạo"
+        }
+      ]
+    },
+    {
+      "id": "bc-008740-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 6,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 7 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-004942-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": 5,
+          "type": "tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-002596-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 2,
+          "syllable": 3,
+          "type": "niem",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai niêm với câu liền kề: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "bc-007597-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 7,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "gì",
+          "actual": "ngoài",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong gì, nhận ngoài"
+        }
+      ]
+    },
+    {
+      "id": "tt-004830-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.8947368421052632,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "đêm",
+          "actual": "má",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong đêm, nhận má"
+        }
+      ]
+    },
+    {
+      "id": "bc-001123-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 1 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "tt-006510-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": 3,
+          "type": "tone",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "bc-001859-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 6,
+          "syllable": 5,
+          "type": "niem",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai niêm với câu liền kề: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-011304-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "bim",
+          "actual": "hung",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong bim, nhận hung"
+        }
+      ]
+    },
+    {
+      "id": "bc-016791-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "gì",
+          "actual": "nó",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong gì, nhận nó"
+        }
+      ]
+    },
+    {
+      "id": "bc-002306-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 4,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 5 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-012088-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 3,
+          "type": "tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "tt-005679-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 2,
+          "syllable": 3,
+          "type": "niem",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai niêm với câu liền kề: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "bc-003394-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 5,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "câu",
+          "actual": "bô",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong câu, nhận bô"
+        }
+      ]
+    },
+    {
+      "id": "bc-016879-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 7,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 7,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "không",
+          "actual": "hỡi",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong không, nhận hỡi"
+        }
+      ]
+    },
+    {
+      "id": "bc-015254-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 2 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "tt-001066-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 3,
+          "type": "tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-015609-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 6,
+          "syllable": 1,
+          "type": "niem",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai niêm với câu liền kề: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-007060-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "tiền",
+          "actual": "chành",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong tiền, nhận chành"
+        }
+      ]
+    },
+    {
+      "id": "bc-015027-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 7,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 7,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "thơ",
+          "actual": "chảy",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong thơ, nhận chảy"
+        }
+      ]
+    },
+    {
+      "id": "bc-017858-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 4 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-000042-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 5,
+          "type": "tone",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "tt-000281-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 2,
+          "syllable": 1,
+          "type": "niem",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai niêm với câu liền kề: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-016881-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "đầy",
+          "actual": "xà",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong đầy, nhận xà"
+        }
+      ]
+    },
+    {
+      "id": "bc-003705-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-011331-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 1 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-012627-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 4,
+          "syllable": 3,
+          "type": "niem",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai niêm với câu liền kề: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "tt-001972-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 2,
+          "syllable": 1,
+          "type": "niem",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai niêm với câu liền kề: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-001467-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 7,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "lâu",
+          "actual": "re",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong lâu, nhận re"
+        }
+      ]
+    },
+    {
+      "id": "bc-003100-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 5,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 5,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "minh",
+          "actual": "ủ",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong minh, nhận ủ"
+        }
+      ]
+    },
+    {
+      "id": "bc-004594-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 1 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-016271-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 3,
+          "type": "tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-007960-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 2,
+          "syllable": 1,
+          "type": "niem",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai niêm với câu liền kề: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "tt-002887-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "gì",
+          "actual": "trùng",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong gì, nhận trùng"
+        }
+      ]
+    },
+    {
+      "id": "bc-007425-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "đi",
+          "actual": "chẳng",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong đi, nhận chẳng"
+        }
+      ]
+    },
+    {
+      "id": "bc-006837-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 6,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 7 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "tt-002627-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9473684210526316,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": 5,
+          "type": "tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-003671-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 4,
+          "syllable": 3,
+          "type": "niem",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai niêm với câu liền kề: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "bc-007909-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "quà",
+          "actual": "rao",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong quà, nhận rao"
+        }
+      ]
+    },
+    {
+      "id": "bc-006613-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 1,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 2 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-012321-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 4 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    },
+    {
+      "id": "bc-000134-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 0,
+          "syllable": 5,
+          "type": "tone",
+          "expected": "T",
+          "actual": "B",
+          "message": "sai thanh (Bằng–Trắc) ở vị trí cố định: mong T, nhận B"
+        }
+      ]
+    },
+    {
+      "id": "bc-006165-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 6,
+          "syllable": 5,
+          "type": "niem",
+          "expected": "B",
+          "actual": "T",
+          "message": "sai niêm với câu liền kề: mong B, nhận T"
+        }
+      ]
+    },
+    {
+      "id": "bc-004944-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.972972972972973,
+      "errors": [
+        {
+          "line": 3,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "bay",
+          "actual": "gù",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong bay, nhận gù"
+        }
+      ]
+    },
+    {
+      "id": "bc-017799-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.9459459459459459,
+      "errors": [
+        {
+          "line": 5,
+          "syllable": 6,
+          "type": "rhyme_tone",
+          "expected": "B",
+          "actual": "T",
+          "message": "tiếng cuối câu gieo vần không phải thanh Bằng: mong B, nhận T"
+        },
+        {
+          "line": 5,
+          "syllable": 6,
+          "type": "rhyme",
+          "expected": "lùng",
+          "actual": "đẹp",
+          "message": "tiếng cuối câu không cùng vần với vần chính: mong lùng, nhận đẹp"
+        }
+      ]
+    },
+    {
+      "id": "bc-016956-p",
+      "label": "invalid",
+      "predicted": "invalid",
+      "score": 0.75,
+      "errors": [
+        {
+          "line": 7,
+          "syllable": -1,
+          "type": "syllable_count",
+          "expected": "7",
+          "actual": "6",
+          "message": "câu 8 cần 7 tiếng, nhận được 6"
+        }
+      ]
+    }
+  ]
+}

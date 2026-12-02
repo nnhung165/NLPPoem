@@ -1,0 +1,4 @@
+# Core symbolic layer — enough to build data, lexicons, the checker and the FSM.
+pandas>=2.0
+numpy>=1.24
+tokenizers>=0.15

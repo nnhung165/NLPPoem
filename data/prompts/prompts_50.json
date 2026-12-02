@@ -1,0 +1,305 @@
+{
+  "count": 50,
+  "prompts": [
+    {
+      "id": "p01",
+      "topic": "mùa xuân",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p02",
+      "topic": "mùa thu",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p03",
+      "topic": "ánh trăng",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p04",
+      "topic": "quê hương",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p05",
+      "topic": "tình bạn",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p06",
+      "topic": "cơn mưa",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p07",
+      "topic": "núi rừng",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p08",
+      "topic": "dòng sông",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p09",
+      "topic": "hoa sen",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p10",
+      "topic": "người mẹ",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p11",
+      "topic": "thầy cô",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p12",
+      "topic": "mái trường",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p13",
+      "topic": "tuổi trẻ",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p14",
+      "topic": "tình yêu",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p15",
+      "topic": "nỗi nhớ",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p16",
+      "topic": "chia ly",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p17",
+      "topic": "sum họp",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p18",
+      "topic": "mùa hạ",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p19",
+      "topic": "mùa đông",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p20",
+      "topic": "biển cả",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p21",
+      "topic": "con thuyền",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p22",
+      "topic": "cánh đồng",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p23",
+      "topic": "làng quê",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p24",
+      "topic": "phố phường",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p25",
+      "topic": "ánh nắng",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p26",
+      "topic": "hoàng hôn",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p27",
+      "topic": "bình minh",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p28",
+      "topic": "chim én",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p29",
+      "topic": "cây tre",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p30",
+      "topic": "đêm khuya",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p31",
+      "topic": "trà đạo",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p32",
+      "topic": "bánh chưng",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p33",
+      "topic": "Tết Nguyên Đán",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p34",
+      "topic": "người lính",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p35",
+      "topic": "biên cương",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p36",
+      "topic": "hải đăng",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p37",
+      "topic": "con đường",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p38",
+      "topic": "ước mơ",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p39",
+      "topic": "thời gian",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p40",
+      "topic": "ký ức",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p41",
+      "topic": "tình mẫu tử",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p42",
+      "topic": "tình phụ tử",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p43",
+      "topic": "lòng nhân ái",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p44",
+      "topic": "sự kiên trì",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p45",
+      "topic": "hy vọng",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p46",
+      "topic": "hòa bình",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p47",
+      "topic": "non nước",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p48",
+      "topic": "cổ tích",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    },
+    {
+      "id": "p49",
+      "topic": "đất nước",
+      "genre": "that_ngon_tu_tuyet",
+      "genre_label": "thất ngôn tứ tuyệt"
+    },
+    {
+      "id": "p50",
+      "topic": "nhân sinh",
+      "genre": "that_ngon_bat_cu",
+      "genre_label": "thất ngôn bát cú"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "n_syllables": 6996,
+  "single_token_with_space": 3526,
+  "multi_token_with_space": 3470,
+  "empty": 0,
+  "single_token_pct": 50.4,
+  "representable_pct": 100.0,
+  "frequency_weighted_single_token_pct": 95.5
+}

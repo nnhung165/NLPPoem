@@ -1,0 +1,16 @@
+# Model / training / demo stack.  Install on Kaggle (T4) or a GPU machine.
+# torch is listed without a CUDA pin so Kaggle's preinstalled build is reused.
+torch>=2.1
+transformers>=4.40
+accelerate>=0.27
+sentencepiece>=0.1.99
+bitsandbytes>=0.43
+peft>=0.10
+trl>=0.9
+datasets>=2.18
+gradio>=4.0
+sacrebleu>=2.4
+rouge-score>=0.1.2
+matplotlib>=3.8
+# Optional: GPT-4o-mini baseline and human-eval helpers
+openai>=1.30

@@ -1,0 +1,546 @@
+Dưới đây là bản kế hoạch A-1M-Final đã được cập nhật, tích hợp dataset `phamson02/vietnamese-poetry-corpus` và điều chỉnh trọng tâm sang **thơ Đường luật (Thất ngôn bát cú & Thất ngôn tứ tuyệt)** như bạn yêu cầu.
+
+---
+
+# KẾ HOẠCH TỔNG THỂ A-1M-FINAL (4 TUẦN) — HỆ THỐNG SINH THƠ ĐƯỜNG LUẬT VIỆT CÓ KIỂM SOÁT THI LUẬT
+
+**Phiên bản:** A-1M-Final (tích hợp dataset `phamson02/vietnamese-poetry-corpus`, ưu tiên Đường luật)
+**Mốc thời gian:** 4 tuần
+**Ngân sách:** < 500.000 VNĐ
+**Nền tảng:** Kaggle (30h GPU/tuần, T4 16GB)
+
+---
+
+## PHẦN 0 — TÓM TẮT ĐIỀU HÀNH
+
+### 0.1. Mục tiêu đồ án
+Xây dựng hệ thống sinh **thơ Đường luật Việt** (Thất ngôn tứ tuyệt + Thất ngôn bát cú) có kiểm soát thi luật, kết hợp:
+- **LLM decoder-only** (`vinai/PhoGPT-4B-Chat`) sinh nội dung.
+- **FSM constrained decoding** ép đúng thanh Bằng–Trắc và vần ở mức logit.
+- **Symbolic checker** kiểm tra và phản hồi lỗi.
+- **SFT LoRA** (nếu kịp) để giảm gánh nặng cho FSM.
+
+### 0.2. Dataset sử dụng (bắt buộc)
+
+```python
+from datasets import load_dataset
+ds = load_dataset("phamson02/vietnamese-poetry-corpus")
+```
+
+**Thông tin dataset (từ dataset card & HuggingFace):**
+- **Tổng số mẫu:** ~429.100 dòng (split `train`).
+- **Kích thước:** 100K < n < 1M, license CC-BY-4.0.
+- **Các trường chính:** `title`, `genre`, `specific_genre`, `lyrics` (nội dung bài thơ), `instruction`.
+- **Giá trị `genre`:** 7 loại, bao gồm `bảy chữ` (7 chữ) và các thể khác.
+- **Giá trị `specific_genre`:** 21 loại, bao gồm `thất ngôn bát cú` (Đường luật 8 câu 7 chữ).
+
+**Chiến lược lọc Đường luật từ dataset:**
+- **Thất ngôn bát cú:** Lọc các dòng có `specific_genre == "thất ngôn bát cú"` (hoặc `genre == "bảy chữ"` kết hợp kiểm tra số câu = 8).
+- **Thất ngôn tứ tuyệt:** Lọc các dòng có `genre == "bảy chữ"` và `lyrics` có đúng 4 câu, mỗi câu 7 tiếng (có thể dùng regex đếm sau khi tách âm tiết).
+- **Gold set:** 50 bài Đường luật chuẩn + 50 bài perturb (làm sai thanh/vần/niêm có kiểm soát).
+
+### 0.3. Phạm vi cắt bỏ có chủ đích
+
+| Cắt | Lý do |
+|---|---|
+| Lục bát, 5 chữ, 8 chữ, 4 chữ | Tập trung Đường luật (7 chữ) trước theo yêu cầu |
+| DPO/RLHF | 4 tuần không đủ validate judge + thu thập preference |
+| RAG | Retriever zero-shot trên thơ Việt kém, không đủ thời gian fine-tune |
+| PhoBERT cho Khối 4 | False positive cao trên thơ cổ (domain shift) |
+| MoE / Switch Transformer | Dữ liệu thơ Việt quá nhỏ, overfit |
+| Seq2Seq song song | Tốn VRAM, lệch văn phong, khó ghép pipeline |
+
+---
+
+## PHẦN 1 — SƠ ĐỒ KHỐI TỔNG THỂ (A-1M-FINAL — ĐƯỜNG LUẬT)
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│ 0. KHO DỮ LIỆU & TỪ ĐIỂN (JSON/SQLite)                                │
+│ ─────────────────────────────────────────────────────────────────────  │
+│ • Nguồn: load_dataset("phamson02/vietnamese-poetry-corpus")            │
+│ • Lọc Đường luật:                                                      │
+│   - Thất ngôn bát cú: specific_genre == "thất ngôn bát cú"             │
+│   - Thất ngôn tứ tuyệt: genre == "bảy chữ" & 4 câu × 7 tiếng          │
+│ • Chia 80/10/10 train/val/test CHO TỪNG THỂ RIÊNG                      │
+│ • Bảng 6 thanh → Bằng/Trắc                                             │
+│ • Từ điển vần chính + vần thông                                        │
+│ • Gold set 100 bài: 50 chuẩn + 50 perturb                              │
+│ • Bảng ánh xạ token_id → (B/T, Vần) cho vocab PhoGPT                   │
+└────────┬──────────────────────────────────────────────┬────────────────┘
+         │ (Từ điển vần/thanh cho FSM & Checker)         │ (Data sạch cho SFT)
+         ▼                                                ▼
+┌─────────────────────────────┐              ┌─────────────────────────────┐
+│ [ONLINE] 1. TIỀN XỬ LÝ      │              │ [OFFLINE] 5. SFT LoRA       │
+│ • Chuẩn hóa NFC (giữ dấu)   │              │ • PhoGPT-4B-Chat             │
+│ • Tokenizer GỐC PhoGPT      │              │ • peft + bitsandbytes (4-bit)│
+│ • Prompt template + few-shot│              │ • trl SFTTrainer             │
+│   Đường luật mẫu            │              │ • Kaggle T4, 1 epoch         │
+│ • Zero-shot/few-shot baseline│             │ • Data Đường luật đã lọc     │
+└──────────┬──────────────────┘              └──────────────┬──────────────┘
+           │ Prompt                                          │ LoRA adapter
+           ▼                                                 │ (nếu kịp)
+┌────────────────────────────────────────────────────────────┴─────────────┐
+│ [ONLINE] 2. KHỐI SINH THƠ (PhoGPT-4B-Chat)                                │
+│ • Decoder-only, MPT architecture (trust_remote_code=True)                 │
+│ • attn_implementation="sdpa" (KHÔNG dùng FA2 trên T4)                    │
+│ • load_in_4bit=True (NF4) + use_cache=True                               │
+└────────────────────────────┬──────────────────────────────────────────────┘
+                             │ Logits
+                             ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [ONLINE] 3. GIẢI MÃ & ĐIỀU KHIỂN (FSM ĐƯỜNG LUẬT)                         │
+│ • Temperature 0.7 + Top-p 0.9                                            │
+│ • FSM LogitsProcessor cho Thất ngôn (tứ tuyệt & bát cú):                  │
+│   ┌──────────────────────────────────────────────────┐                   │
+│   │ FSM state = (câu, vị_trí_tiếng, vần_đã_gieo,     │                   │
+│   │              niêm_đã_biết)                        │                   │
+│   │ Mỗi bước:                                         │                   │
+│   │   valid_BT = tra bảng B/T theo vị trí (luật Đường)│                   │
+│   │   valid_van = tra vần (nếu tiếng cuối câu chẵn)  │                   │
+│   │   valid_niêm = tra niêm (câu 1–8, 2–3, 4–5, 6–7) │                   │
+│   │   allowed = giao các tập hợp lệ                  │                   │
+│   │   logits[~allowed] = -inf                        │                   │
+│   └──────────────────────────────────────────────────┘                   │
+│ • Best-of-N = 2 (early-stop khi điểm ≥ τ)                                │
+│ • Deadlock fallback: tắt FSM 1 bước, sinh tự do, đánh dấu                │
+└────────────────────────────┬──────────────────────────────────────────────┘
+                             │ Bài thơ ứng viên
+                             ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [ONLINE] 4a. CONSTRAINT ENGINE (per-step, song song Khối 3)               │
+│ • API: (thể, câu, vị trí, vần_đang_chờ) → tập âm tiết hợp lệ            │
+│ • Chỉ query từ điển Khối 0, KHÔNG gọi model                              │
+└──────────────────────────────────────────────────────────────────────────┘
+                             │
+                             ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [ONLINE] 4b. FULL CHECKER (Symbolic ONLY — ĐƯỜNG LUẬT)                    │
+│ • Đếm số câu (4 hoặc 8), số tiếng (7)                                    │
+│ • Bảng Bằng–Trắc từng tiếng (theo luật Đường luật)                      │
+│ • Vần chân (tiếng cuối câu 1, 2, 4, 6, 8 cùng vần)                      │
+│ • Niêm (câu 1–8, 2–3, 4–5, 6–7 cùng thanh nhóm)                        │
+│ → Trả về: {score, list_errors: [(câu, tiếng, loại_lỗi)]}               │
+│ • AC: F1 ≥ 95% trên gold set 100 bài Đường luật                         │
+└────────────────────────────┬──────────────────────────────────────────────┘
+                             │
+                    ┌────────┴────────┐
+                    │ Đạt (score ≥ τ)?│
+                    └────────┬────────┘
+                   Có        │         Không (và retries < K=2)
+                    │        │                    │
+                    ▼        │                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [OFFLINE/ASYNC] 6. ĐÁNH GIÁ & DIỄN GIẢI                                   │
+│ • Rule-compliance rate (từ Khối 4b) — CHỈ SỐ CHÍNH                       │
+│ • Human rubric 3 mức (Kém/Đạt/Tốt), 2 người chấm, Cohen's κ             │
+│ • Distinct-1, Distinct-2                                                │
+│ • So sánh 3 nhánh: zero-shot no-FSM / FSM / FSM+ReAct                   │
+│ • Baseline: GPT-4o-mini zero-shot (50 prompt, budget $10)               │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PHẦN 2 — ĐẶC TẢ CHI TIẾT TỪNG KHỐI (ĐƯỜNG LUẬT)
+
+### KHỐI 0 — Kho dữ liệu & Từ điển (từ dataset HuggingFace)
+
+**Quy trình lọc Đường luật:**
+
+```python
+from datasets import load_dataset
+import re
+
+ds = load_dataset("phamson02/vietnamese-poetry-corpus")
+train = ds["train"]
+
+# Thất ngôn bát cú
+that_ngon_bat_cu = train.filter(
+    lambda x: x["specific_genre"] == "thất ngôn bát cú"
+)
+
+# Thất ngôn tứ tuyệt (ước lượng: 7 chữ, 4 câu)
+def is_tu_tuyet(example):
+    if example["genre"] != "bảy chữ":
+        return False
+    lyrics = example["lyrics"]
+    # Tách âm tiết đơn giản bằng khoảng trắng sau NFC
+    lines = [l.strip() for l in lyrics.split("\n") if l.strip()]
+    return len(lines) == 4 and all(len(l.split()) == 7 for l in lines)
+
+that_ngon_tu_tuyet = train.filter(is_tu_tuyet)
+```
+
+**Cấu trúc dữ liệu sau lọc:**
+```
+data/
+├── duong_luat/
+│   ├── that_ngon_bat_cu_train.jsonl
+│   ├── that_ngon_bat_cu_val.jsonl
+│   ├── that_ngon_bat_cu_test.jsonl
+│   ├── that_ngon_tu_tuyet_train.jsonl
+│   ├── that_ngon_tu_tuyet_val.jsonl
+│   └── that_ngon_tu_tuyet_test.jsonl
+├── lexicon/
+│   ├── thanh.json
+│   ├── van_chinh.json
+│   ├── van_thong.json
+│   ├── luat_that_ngon_bat_cu.json
+│   └── luat_that_ngon_tu_tuyet.json
+├── gold_set/
+│   ├── duong_luat_chuan_50.json
+│   └── duong_luat_perturb_50.json
+└── token_mapping/
+    └── phogpt_vocab_bt_van.json
+```
+
+**Luật Đường luật cần mã hóa:**
+- **Thất ngôn tứ tuyệt:** 4 câu × 7 tiếng.
+- **Thất ngôn bát cú:** 8 câu × 7 tiếng.
+- **Thanh Bằng–Trắc:** theo công thức cố định (tiếng 1, 3, 5 tự do; 2, 4, 6 cố định theo luật).
+- **Vần chân:** tiếng cuối câu 1, 2, 4 (và 6, 8 nếu bát cú) cùng vần.
+- **Niêm:** câu 1–8, 2–3, 4–5, 6–7 cùng thanh nhóm.
+
+**Tham chiếu lý thuyết:**
+- *Super Study Guide* **§1.3.1 Data splits** — tách train/val/test độc lập.
+- *Super Study Guide* **§1.3.3 Bias-variance trade-off** — tránh test trùng train.
+
+---
+
+### KHỐI 1 — Tiền xử lý
+
+- **Chuẩn hóa NFC**, giữ dấu thanh.
+- **Tokenizer GỐC** của PhoGPT-4B-Chat (KHÔNG thay).
+- **Prompt template** cho Đường luật (zero-shot + few-shot 2–3 bài mẫu).
+- **Tách âm tiết** cho Khối 4: NFC + Regex (`\p{L}+` sau NFC).
+
+**Tham chiếu:** *Super Study Guide* **§2.1 Tokenization**, **§2.2.1 One-hot**, **§2.2.2 Continuous encodings**.
+
+---
+
+### KHỐI 2 — Khối sinh thơ
+
+**Model:** `vinai/PhoGPT-4B-Chat` (4-bit NF4, SDPA).
+
+**Tham chiếu:** *Super Study Guide* **§3.4.2 GPT & decoder-only**, **§4.1.2 Response generation**, **§4.3.1 Basics**, **§4.3.2 Strategies**, **§3.3.1 Position awareness**, **§3.5.3 Hardware optimization**.
+
+---
+
+### KHỐI 3 — Giải mã & Điều khiển (FSM Đường luật)
+
+**Cơ chế FSM Thất ngôn:**
+
+```
+Thất ngôn tứ tuyệt: 4 câu, mỗi câu 7 tiếng.
+Thất ngôn bát cú:   8 câu, mỗi câu 7 tiếng.
+
+Luật Bằng–Trắc (ví dụ mẫu):
+  Câu 1:  B  T  T  B  B  T  B   (tiếng 1,3,5 có thể tự do)
+  Câu 2:  T  B  B  T  T  B  T
+  Câu 3:  T  B  B  T  T  B  T   (niêm với câu 2)
+  Câu 4:  B  T  T  B  B  T  B   (niêm với câu 1)
+
+FSM state = (câu, vị_trí_tiếng, vần_đang_chờ, niêm_đã_biết)
+Tại mỗi bước sinh âm tiết:
+  allowed = {token_id trong bảng mapping có (B/T) đúng với vị trí}
+  if tiếng cuối câu chẵn (2, 4, 6, 8):
+      allowed ∩= {token_id có vần đúng với vần_đang_chờ}
+  if câu hiện tại có niêm với câu trước:
+      allowed ∩= {token_id có thanh nhóm đúng với niêm}
+  if allowed == ∅:  # deadlock
+      deadlock_fallback()
+  logits[~allowed] = -inf
+```
+
+**Tham chiếu:** *Super Study Guide* **§4.1.2** + **FSA/DFSA từ slide môn học** (điểm sáng tạo chính).
+
+---
+
+### KHỐI 4a — Constraint Engine
+
+API tra cứu nhanh cho FSM, chỉ query từ điển Khối 0.
+
+**Tham chiếu:** **FSA/DFSA** (slide môn học).
+
+---
+
+### KHỐI 4b — Full Checker (Symbolic ONLY — Đường luật)
+
+**Kiểm tra:**
+- Số câu (4 hoặc 8), số tiếng (7).
+- Thanh Bằng–Trắc từng tiếng.
+- Vần chân (tiếng cuối câu 1, 2, 4, 6, 8).
+- Niêm (câu 1–8, 2–3, 4–5, 6–7).
+
+**AC Tuần 1:** F1 ≥ 95% trên gold set 100 bài Đường luật.
+
+**Tham chiếu:** *Super Study Guide* **§1.3.2 Metrics**.
+
+---
+
+### KHỐI 5 — SFT LoRA (Tuần 3, nếu kịp)
+
+- `vinai/PhoGPT-4B-Chat` + `peft` + `bitsandbytes` (4-bit) + `trl`.
+- Data SFT: các bài Đường luật đã lọc sạch qua Khối 4b.
+- **Early Stopping** (theo đúng nghĩa *Super Study Guide* §1.2.4).
+
+**Tham chiếu:** *Super Study Guide* **§4.4.1 SFT**, **§4.4.2 PEFT**, **§4.6.3 Quantization**, **§1.2.2 Optimizers**, **§1.2.3 Loss functions**, **§1.2.4 Regularization**, **§4.2.2 Training objective**.
+
+---
+
+### KHỐI 6 — Đánh giá & Diễn giải
+
+| # | Chỉ số | Nguồn | Loại |
+|---|---|---|---|
+| 1 | Rule-compliance rate | Khối 4b | Chính |
+| 2 | Human rubric 3 mức + Cohen's κ | 2 người chấm | Chính |
+| 3 | Distinct-1, Distinct-2 | Tự tính | Chính |
+| 4 | Perplexity | Mô hình | Phụ |
+| 5 | BLEU/ROUGE | *Super Study Guide* §5.3.1 | Phụ |
+| 6 | Attention map | *Super Study Guide* §3.6.1 | Minh họa |
+
+**So sánh 3 nhánh:** zero-shot no-FSM / FSM / FSM+ReAct, trên 50 prompt Đường luật.
+
+**Tham chiếu:** *Super Study Guide* **§5.1**, **§5.3.1**, **§3.6.1**, **§1.3.2**.
+
+---
+
+## PHẦN 3 — TECH STACK CHỐT CỨNG
+
+| Thành phần | Chốt | Lý do |
+|---|---|---|
+| **Dataset** | `phamson02/vietnamese-poetry-corpus` | Đã có sẵn, license CC-BY-4.0 |
+| **Lọc Đường luật** | `specific_genre == "thất ngôn bát cú"` + `genre == "bảy chữ"` (tứ tuyệt) | Khớp yêu cầu ưu tiên |
+| **Model chính** | `vinai/PhoGPT-4B-Chat` | Native tiếng Việt, vocab phủ âm tiết tốt |
+| **Model dự phòng** | `Qwen2.5-3B-Instruct` | Cùng decoder-only |
+| **Fine-tune** | `peft` + `bitsandbytes` + `trl` | Unsloth không hỗ trợ MPT |
+| **Attention** | `attn_implementation="sdpa"` | T4 = Turing, không FA2 |
+| **Quantization** | 4-bit NF4 | ~3GB VRAM |
+| **Tokenizer** | Gốc PhoGPT | Không thể thay |
+| **FSM** | Tự viết `LogitsProcessor` | Không có thư viện sẵn cho tiếng Việt |
+| **GPU** | Kaggle T4 16GB | 30h/tuần, ổn định |
+| **Ngân sách** | 0đ GPU + ~200k API | < 500k VNĐ |
+
+---
+
+## PHẦN 4 — TIMELINE 4 TUẦN (ĐƯỜNG LUẬT)
+
+### TUẦN 1 — Data + Symbolic Checker Đường luật
+
+| Ngày | Việc | Deliverable | Fallback |
+|---|---|---|---|
+| 1 | Setup repo + load dataset + lọc Đường luật | `duong_luat/*.jsonl` | Nếu tứ tuyệt thiếu → chỉ bát cú trước |
+| 2 | Làm sạch + chia 80/10/10 từng thể | Data sạch | — |
+| 3 | **AC1**: Đo % phủ âm tiết của vocab PhoGPT | Báo cáo % phủ | Nếu < 85% → xem xét Qwen |
+| 4 | Build bảng B/T, vần, niêm Đường luật | `thanh.json`, `van_chinh.json` | — |
+| 5 | Viết Khối 4b checker Đường luật | `checker_duong_luat.py` | — |
+| 6 | Build gold set 100 bài (50 chuẩn + 50 perturb) | `gold_set/` | Nếu thiếu thời gian → 50 bài |
+| 7 | **AC2**: Đo F1 Khối 4b trên gold set | Báo cáo F1 | Nếu F1 < 95% → giảm scope xuống **chỉ Thất ngôn tứ tuyệt** |
+
+**Cột mốc:** Khối 4b đạt **F1 ≥ 95%** trên Đường luật.
+
+### TUẦN 2 — Inference + Baseline
+
+| Ngày | Việc | Deliverable | Fallback |
+|---|---|---|---|
+| 8 | Load PhoGPT-4B-Chat trên Kaggle (SDPA + 4-bit) | Demo sinh 1 bài Đường luật | Nếu OOM → Qwen2.5-3B |
+| 9 | Prompt template + few-shot Đường luật | `prompts.py` | — |
+| 10 | Chạy zero-shot baseline 50 prompt, đo compliance | Bảng số baseline | — |
+| 11 | Viết `LogitsProcessor` FSM Thất ngôn (khung) | `fsm_duong_luat.py` | — |
+| 12 | Test FSM mask trên 10 prompt đơn giản | Demo Thất ngôn đúng luật | — |
+| 13 | Tích hợp Best-of-N = 2 + early-stop | Pipeline hoàn chỉnh | Nếu latency cao → bỏ Best-of-N |
+| 14 | **AC3**: Chạy 50 prompt với FSM, đo compliance | Bảng so sánh | — |
+
+**Cột mốc:** FSM đạt **compliance ≥ 90%** trên Đường luật.
+
+### TUẦN 3 — FSM hoàn thiện + SFT (nếu kịp)
+
+| Ngày | Việc | Deliverable | Fallback |
+|---|---|---|---|
+| 15 | Xử lý deadlock + ReAct 3 trigger | `react_loop.py` | — |
+| 16 | Test ReAct trên 20 prompt khó | Demo đầy đủ | — |
+| 17 | **Chuẩn bị data SFT** (Đường luật đã lọc qua Khối 4b) | `sft_data.jsonl` | — |
+| 18 | Chạy SFT LoRA trên Kaggle (checkpoint mỗi 50 bước) | `lora_adapter_v1/` | Nếu trễ → bỏ SFT |
+| 19 | Đánh giá SFT vs zero-shot trên 50 prompt | Bảng so sánh | — |
+| 20–21 | Mở rộng FSM sang Thất ngôn bát cú (nếu kịp) | Demo 2 thể | Nếu trễ → chỉ tứ tuyệt |
+
+### TUẦN 4 — Đánh giá + Báo cáo
+
+| Ngày | Việc | Deliverable |
+|---|---|---|
+| 22 | Chạy GPT-4o-mini baseline ($10) | `baseline_gpt4o.json` |
+| 23 | Human eval: 2 người chấm 50 bài, tính κ | `human_eval.json` |
+| 24 | Distinct-n, Perplexity, Attention map | Bộ chỉ số đầy đủ |
+| 25 | Vẽ biểu đồ so sánh 3 nhánh | Hình cho báo cáo |
+| 26 | Viết báo cáo | Draft |
+| 27 | Hoàn thiện slide + demo | Slide + demo script |
+| 28 | Dry-run + buffer | Sẵn sàng bảo vệ |
+
+---
+
+## PHẦN 5 — CƠ SỞ LÝ THUYẾT CẦN DÙNG (MAP TỪ *SUPER STUDY GUIDE*)
+
+### 5.1. Bảng map: Khối → Chương sách → Khái niệm
+
+| Khối | Chương/Mục | Khái niệm | Dùng để làm gì |
+|---|---|---|---|
+| **0** | §1.3.1 Data splits | Train/Val/Test | Chia tập Đường luật độc lập |
+| **0** | §1.3.3 Bias-variance | Overfitting | Tránh test trùng train |
+| **1** | §2.1 Tokenization | BPE/WordPiece/Unigram | Hiểu tại sao không áp dụng subword cho tiếng Việt |
+| **1** | §2.2.1 One-hot / §2.2.2 Continuous | Embedding | Giải thích không thay tokenizer |
+| **2** | §3.4.2 GPT & decoder-only | Tự hồi quy | Chọn kiến trúc PhoGPT |
+| **2** | §3.3.1 Position awareness | RoPE | Biết PhoGPT dùng RoPE |
+| **2** | §3.5.3 Hardware optimization | KV-cache, SDPA | Giải thích SDPA trên T4 |
+| **2** | §4.1.2 Response generation | Temperature, Top-p | Hyperparameter decoding |
+| **2** | §4.3.1 / §4.3.2 Prompting | Zero-shot, few-shot | Prompt template Đường luật |
+| **3** | §4.1.2 + **FSA (slide môn)** | Sampling + FSM | FSM constrained decoding |
+| **4a** | **FSA/DFSA** | Transition, Look-ahead | Constraint engine |
+| **4b** | §1.3.2 Metrics | Precision, Recall, F1 | Đo checker Đường luật |
+| **4b** | §1.2.4 Regularization | *Early Stopping* (chỉ Khối 5) | Tránh trích dẫn sai |
+| **5** | §4.4.1 SFT | CLM loss | SFT PhoGPT |
+| **5** | §4.4.2 PEFT | LoRA | LoRA config |
+| **5** | §4.6.3 Quantization | 4-bit NF4 | Load 4-bit |
+| **5** | §1.2.2 Optimizers | AdamW | Chọn optimizer |
+| **5** | §1.2.3 Loss | Cross-Entropy | Loss SFT |
+| **5** | §1.2.4 Regularization | Early Stopping, Dropout | Chống overfit |
+| **5** | §4.2.2 Training objective | CLM objective | Mục tiêu train |
+| **6** | §5.1 Evaluation framework | Khung đánh giá | Eval protocol |
+| **6** | §5.3.1 Machine translation | BLEU/ROUGE | Chỉ số phụ |
+| **6** | §3.6.1 Attention methods | Attention Maps | 1 hình minh họa |
+| **6** | §1.3.2 Metrics | F1, Macro-average | Human eval + compliance |
+
+### 5.2. Khái niệm KHÔNG có trong sách — cần tự tra
+
+| Khái niệm | Nguồn gợi ý | Dùng ở đâu |
+|---|---|---|
+| FSM constrained decoding | `outlines`, `guidance` | Khối 3 |
+| LogitsProcessor (HuggingFace) | HF docs | Khối 3 |
+| Dataset contamination | MLOps | Khối 0 |
+| Prefix rollback decoding | Kỹ thuật decoder-only repair | Khối 3 |
+| Prompted repair | Self-correction | Khối 3 |
+| Cohen's κ | Inter-annotator agreement | Khối 6 |
+| Distinct-n | Diversity metrics | Khối 6 |
+| NFC normalization | Unicode standard | Khối 1 |
+
+---
+
+## PHẦN 6 — RED LINES (6 điều tuyệt đối không làm)
+
+1. **KHÔNG thay tokenizer của PhoGPT** — embedding khóa cứng.
+2. **KHÔNG dùng FA2 trên T4** — Turing SM 7.5 không hỗ trợ, dùng SDPA.
+3. **KHÔNG dùng Unsloth cho PhoGPT** — không hỗ trợ MPT, dùng `peft` thuần.
+4. **KHÔNG dùng PhoBERT cho Khối 4** — false positive cao trên thơ cổ.
+5. **KHÔNG dùng BLEU/ROUGE làm chỉ số chính** — hội đồng NLP sẽ trừ điểm.
+6. **KHÔNG bỏ intrinsic eval Khối 4** — Tuần 1 phải có F1 ≥ 95% trên gold set Đường luật.
+
+---
+
+## PHẦN 7 — CÁC QUYẾT ĐỊNH ĐÃ CHỐT
+
+| Quyết định | Chốt | Lý do |
+|---|---|---|
+| **Dataset** | `phamson02/vietnamese-poetry-corpus` | Có sẵn, CC-BY-4.0 |
+| **Thể thơ ưu tiên** | **Đường luật (Thất ngôn)** | Theo yêu cầu |
+| **Lọc** | `specific_genre == "thất ngôn bát cú"` + `genre == "bảy chữ"` | Khớp thể Đường luật |
+| **Model** | PhoGPT-4B-Chat | Vocab phủ âm tiết tốt (85–90%) |
+| **Fine-tune** | PEFT thuần | Unsloth không hỗ trợ MPT |
+| **Attention** | SDPA | T4 = Turing, không FA2 |
+| **Tokenizer** | Gốc PhoGPT | Không thể thay |
+| **DPO** | Cắt | 4 tuần không đủ |
+| **RAG** | Cắt | Retriever zero-shot kém |
+| **PhoBERT** | Cắt | False positive thơ cổ |
+| **`max_retries`** | K=2 | Đủ ReAct, không tốn latency |
+| **Best-of-N** | N=2 | N=4–8 quá tốn latency |
+
+---
+
+## PHẦN 8 — DELIVERABLES CUỐI CÙNG
+
+### 8.1. Sản phẩm code
+- `data/duong_luat/` — Data Đường luật đã lọc từ HuggingFace.
+- `checker_duong_luat.py` — Khối 4b (F1 ≥ 95%).
+- `fsm_duong_luat.py` — LogitsProcessor FSM Thất ngôn.
+- `react_loop.py` — ReAct 3 trigger.
+- `inference.py` — Pipeline end-to-end.
+- `eval.py` — Đánh giá 3 nhánh.
+- `lora_adapter_v1/` — (nếu kịp) LoRA SFT.
+
+### 8.2. Báo cáo
+- **Chương 1:** Giới thiệu + động lực (tập trung Đường luật).
+- **Chương 2:** Cơ sở lý thuyết (map *Super Study Guide* §1–§5 + FSA).
+- **Chương 3:** Kiến trúc hệ thống (sơ đồ + lý do cắt bỏ).
+- **Chương 4:** Thực nghiệm
+  - 4.1: Intrinsic eval Khối 4 (F1, Precision, Recall, Confusion Matrix trên gold set Đường luật).
+  - 4.2: So sánh 3 nhánh (zero-shot / FSM / FSM+ReAct) — compliance + distinct-n.
+  - 4.3: (Nếu có) So sánh zero-shot vs +LoRA.
+  - 4.4: So sánh với GPT-4o-mini baseline.
+  - 4.5: Human eval (rubric + κ).
+  - 4.6: Trade-off analysis.
+- **Chương 5:** Kết luận + hạn chế + hướng phát triển.
+
+### 8.3. Demo
+- Gradio app: nhập prompt, chọn thể Đường luật, xem output + score + lỗi từng tiếng.
+- Slide 15–20 phút.
+- Video backup.
+
+---
+
+## PHẦN 9 — RỦI RO & GIẢM THIỂU
+
+| Rủi ro | Xác suất | Giảm thiểu |
+|---|---|---|
+| Tứ tuyệt thiếu trong dataset | Trung bình | Chỉ làm bát cú trước, tứ tuyệt sau |
+| FSM trễ Tuần 3 | Trung bình | Fallback post-hoc symbolic repair |
+| PhoGPT OOM | Rất thấp (4-bit ~3GB) | Fallback Qwen2.5-3B |
+| Vocab PhoGPT phủ < 85% | Trung bình | AC1 Ngày 3 → đổi Qwen |
+| SFT trễ | Trung bình | Bỏ SFT, báo cáo zero-shot + FSM |
+| Mất Kaggle session | Trung bình | Checkpoint mỗi 50 bước lên Drive |
+
+---
+
+## PHẦN 10 — TÓM TẮT 1 TRANG (IN RA DÁN BÀN)
+
+```
+╔══════════════════════════════════════════════════════════════╗
+║  A-1M-FINAL — SINH THƠ ĐƯỜNG LUẬT VIỆT (4 TUẦN)            ║
+╠══════════════════════════════════════════════════════════════╣
+║  DATASET: phamson02/vietnamese-poetry-corpus (CC-BY-4.0)    ║
+║  LỌC:     specific_genre=="thất ngôn bát cú"                ║
+║           + genre=="bảy chữ" (tứ tuyệt)                     ║
+║  MODEL:   vinai/PhoGPT-4B-Chat (4-bit NF4, SDPA)            ║
+║  TOOLS:   peft + bitsandbytes + trl (KHÔNG Unsloth)         ║
+║  GPU:     Kaggle T4 16GB (30h/tuần)                         ║
+╠══════════════════════════════════════════════════════════════╣
+║  CỘT MỐC:                                                     ║
+║  • Tuần 1: Checker Đường luật F1 ≥ 95% trên gold set 100 bài║
+║  • Tuần 2: FSM compliance ≥ 90% trên Thất ngôn              ║
+║  • Tuần 3: ReAct 3 trigger + (nếu kịp) SFT LoRA             ║
+║  • Tuần 4: So sánh 3 nhánh + human eval + báo cáo           ║
+╠══════════════════════════════════════════════════════════════╣
+║  6 RED LINES:                                                ║
+║  1. KHÔNG thay tokenizer PhoGPT                             ║
+║  2. KHÔNG dùng FA2 trên T4 (dùng SDPA)                      ║
+║  3. KHÔNG dùng Unsloth cho PhoGPT (MPT)                     ║
+║  4. KHÔNG dùng PhoBERT cho Khối 4                           ║
+║  5. KHÔNG dùng BLEU/ROUGE làm chỉ số chính                  ║
+║  6. KHÔNG bỏ intrinsic eval Khối 4                          ║
+╠══════════════════════════════════════════════════════════════╣
+║  LÝ THUYẾT:  Super Study Guide §1–§5 + FSA từ slide môn     ║
+║  SÁNG TẠO:   FSM constrained decoding cho Đường luật Việt   ║
+║  NGÂN SÁCH:  < 500k VNĐ                                     ║
+╚══════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## PHẦN 11 — VIỆC CẦN LÀM NGAY (BẮT ĐẦU TUẦN 1)
+
+1. **Load dataset** `phamson02/vietnamese-poetry-corpus` và lọc Đường luật.
+2. **Chạy AC1**: đo % phủ âm tiết của vocab PhoGPT trên từ điển vần Đường luật.
+3. **Build gold set 100 bài Đường luật** (50 chuẩn + 50 perturb).
+4. **Viết Khối 4b checker Đường luật** và đo F1.
+
+---
+
+
